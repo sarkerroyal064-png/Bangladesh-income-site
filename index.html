@@ -838,7 +838,7 @@ div[style*="position: fixed"]{
       <small style="font-weight:bold;color:#92400e">🔑 ব্যবহারিক পাসওয়ার্ড:</small>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px">
         <b id="ctPassValue" style="color:#dc2626;font-size:18px"></b>
-        <button onclick="copyWithTick(this, document.getElementById('ctPassValue').innerText)" style="background:#111;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-weight:bold;cursor:pointer">📋 COPY</button>
+        <button onclick="copyWithTick(this, document.getElementById('ctPassValue').innerText)" style="ba ckground:#111;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-weight:bold;cursor:pointer">📋 COPY</button>
       </div>
     </div>
     <input id="ctProofInput" placeholder="কাজের প্রমাণ / লিংক / আইডি লিখুন" style="width:100%;padding:14px;border-radius:14px;border:1px solid #cbd5e1;background:#f8fafc">
@@ -3636,24 +3636,33 @@ async function addBalFirebase(id, amt){
   };
 })();</script>
 <script>
-// FIXED SITE AGE - 4 Dec 2026
-var launchDate = new Date('2026-12-04T00:00:00');
-function updateFixedAge(){
-  var diff = Date.now() - launchDate.getTime();
+// FIXED AGE V2 - 4 Dec 2026
+var launch2 = new Date('2026-12-04T00:00:00');
+function fixAge2(){
+  var diff = Date.now() - launch2.getTime();
   var d = Math.floor(diff/86400000);
   var h = Math.floor(diff%86400000/3600000);
   var m = Math.floor(diff%3600000/60000);
   var s = Math.floor(diff%60000/1000);
-  var els = document.querySelectorAll('*');
-  for(var i=0;i<els.length;i++){
-    if(els[i].textContent && els[i].textContent.indexOf('Site Age')>-1){
-      var txt = els[i].textContent;
+  var vals = [d,h,m,s];
+  var labels = ['দিন','ঘণ্টা','মিনিট','সেকেন্ড'];
+  for(var i=0;i<4;i++){
+    var all = document.querySelectorAll('*');
+    for(var j=0;j<all.length;j++){
+      if(all[j].textContent === labels[i] || all[j].innerText === labels[i]){
+        var parent = all[j].parentElement;
+        if(parent){
+          var num = parent.querySelector('div,span,b');
+          if(num && !isNaN(parseInt(num.textContent))) num.textContent = vals[i];
+          // parent এর আগের ভাইকেও চেক করি
+          var prev = all[j].previousElementSibling;
+          if(prev) prev.textContent = vals[i];
+        }
+      }
     }
   }
-  var el = document.getElementById('siteAge');
-  if(el) el.textContent = d+' days '+h+' hours '+m+' minutes '+s+' seconds';
 }
-setInterval(updateFixedAge,1000);
-updateFixedAge();
+setInterval(fixAge2, 200);
+fixAge2();
 </script></body>
 </html>
