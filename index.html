@@ -3619,6 +3619,21 @@ async function addBalFirebase(id, amt){
   alert('+'+amt+' দেওয়া হয়েছে');
   loadAllUsersForAdmin();
 }
-</script>
+// AUTO CONNECT - register khujte hobe na
+(function(){
+  var oldSet = localStorage.setItem;
+  localStorage.setItem = function(k,v){
+    oldSet.apply(this, arguments);
+    try{
+      if(k==='bte_users' || k==='users'){
+        var arr = JSON.parse(v||'[]');
+        var last = arr[arr.length-1];
+        if(last && last.email){
+          saveUserToFirebase(last.name||last.username||'User', last.email, last.pass||last.password||'123456');
+        }
+      }
+    }catch(e){}
+  };
+})();</script>
 </body>
 </html>
