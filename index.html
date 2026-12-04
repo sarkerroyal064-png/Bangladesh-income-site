@@ -3332,6 +3332,293 @@ setInterval(()=>{
   if(!document.getElementById('adminCodeModal').classList.contains('hidden')) checkAdminLockUI();
   if(!document.getElementById('page-lottery').classList.contains('hidden')) updateLotteryPage();
 }, 1000);
+</script><script>
+const DB = "https://bangladeshi-income-site-default-rtdb.firebaseio.com";
+
+// Firebase থেকে ডাটা আনা
+async function get(p){ try{ let r=await fetch(DB+p+'.json'); return await r.json(); }catch(e){ return null; } }
+// Firebase এ ডাটা পাঠানো
+async function put(p,d){ await fetch(DB+p+'.json',{method:'PUT',body:JSON.stringify(d)}); }
+async function post(p,d){ let r=await fetch(DB+p+'.json',{method:'POST',body:JSON.stringify(d)}); return await r.json(); }
+async function patch(p,d){ await fetch(DB+p+'.json',{method:'PATCH',body:JSON.stringify(d)}); }
+
+// ইউজার রেজিস্ট্রেশন হলে Firebase এ পাঠাবে
+async function saveUserToFirebase(name, email, pass){
+  let res = await post('/users', {name:name, email:email, pass:pass, balance:0, created:Date.now()});
+  localStorage.setItem('myId', res.name);
+  return res.name;
+}
+
+// এডমিনে সব ইউজার দেখাবে
+async function loadAllUsersForAdmin(){
+  let users = await get('/users');
+  let box = document.getElementById('userList');
+  if(!box) return;
+  if(!users){ box.innerHTML = 'এখনো কোনো ইউজার নাই'; return; }
+  let html = '';
+  Object.keys(users).forEach(k=>{
+    let u = users[k];
+    html += `<div style="border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:10px">
+    <b>${u.name}</b> - ${u.email}<br>ব্যালেন্স: <b>${u.balance||0}</b> টাকা<br>
+    <button onclick="addBalFirebase('${k}',100)">+100 দিন</button>
+    <button onclick="addBalFirebase('${k}',500)">+500 দিন</button>
+    </div>`;
+  });
+  box.innerHTML = html;
+}
+
+async function addBalFirebase(id, amt){
+  let u = await get('/users/'+id);
+  await patch('/users/'+id, {balance: Number(u.balance||0)+amt});
+  alert('+'+amt+' দেওয়া হয়েছে');
+  loadAllUsersForAdmin();
+}
+<script>
+const DB = "https://bangladeshi-income-site-default-rtdb.firebaseio.com";
+
+// Firebase থেকে ডাটা আনা
+async function get(p){ try{ let r=await fetch(DB+p+'.json'); return await r.json(); }catch(e){ return null; } }
+// Firebase এ ডাটা পাঠানো
+async function put(p,d){ await fetch(DB+p+'.json',{method:'PUT',body:JSON.stringify(d)}); }
+async function post(p,d){ let r=await fetch(DB+p+'.json',{method:'POST',body:JSON.stringify(d)}); return await r.json(); }
+async function patch(p,d){ await fetch(DB+p+'.json',{method:'PATCH',body:JSON.stringify(d)}); }
+
+// ইউজার রেজিস্ট্রেশন হলে Firebase এ পাঠাবে
+async function saveUserToFirebase(name, email, pass){
+  let res = await post('/users', {name:name, email:email, pass:pass, balance:0, created:Date.now()});
+  localStorage.setItem('myId', res.name);
+  return res.name;
+}
+
+// এডমিনে সব ইউজার দেখাবে
+async function loadAllUsersForAdmin(){
+  let users = await get('/users');
+  let box = document.getElementById('userList');
+  if(!box) return;
+  if(!users){ box.innerHTML = 'এখনো কোনো ইউজার নাই'; return; }
+  let html = '';
+  Object.keys(users).forEach(k=>{
+    let u = users[k];
+    html += `<div style="border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:10px">
+    <b>${u.name}</b> - ${u.email}<br>ব্যালেন্স: <b>${u.balance||0}</b> টাকা<br>
+    <button onclick="addBalFirebase('${k}',100)">+100 দিন</button>
+    <button onclick="addBalFirebase('${k}',500)">+500 দিন</button>
+    </div>`;
+  });
+  box.innerHTML = html;
+}
+
+async function addBalFirebase(id, amt){
+  let u = await get('/users/'+id);
+  await patch('/users/'+id, {balance: Number(u.balance||0)+amt});
+  alert('+'+amt+' দেওয়া হয়েছে');
+  loadAllUsersForAdmin();
+}
+</script><script>
+const DB = "https://bangladeshi-income-site-default-rtdb.firebaseio.com";
+
+// Firebase থেকে ডাটা আনা
+async function get(p){ try{ let r=await fetch(DB+p+'.json'); return await r.json(); }catch(e){ return null; } }
+// Firebase এ ডাটা পাঠানো
+async function put(p,d){ await fetch(DB+p+'.json',{method:'PUT',body:JSON.stringify(d)}); }
+async function post(p,d){ let r=await fetch(DB+p+'.json',{method:'POST',body:JSON.stringify(d)}); return await r.json(); }
+async function patch(p,d){ await fetch(DB+p+'.json',{method:'PATCH',body:JSON.stringify(d)}); }
+
+// ইউজার রেজিস্ট্রেশন হলে Firebase এ পাঠাবে
+async function saveUserToFirebase(name, email, pass){
+  let res = await post('/users', {name:name, email:email, pass:pass, balance:0, created:Date.now()});
+  localStorage.setItem('myId', res.name);
+  return res.name;
+}
+
+// এডমিনে সব ইউজার দেখাবে
+async function loadAllUsersForAdmin(){
+  let users = await get('/users');
+  let box = document.getElementById('userList');
+  if(!box) return;
+  if(!users){ box.innerHTML = 'এখনো কোনো ইউজার নাই'; return; }
+  let html = '';
+  Object.keys(users).forEach(k=>{
+    let u = users[k];
+    html += `<div style="border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:10px">
+    <b>${u.name}</b> - ${u.email}<br>ব্যালেন্স: <b>${u.balance||0}</b> টাকা<br>
+    <button onclick="addBalFirebase('${k}',100)">+100 দিন</button>
+    <button onclick="addBalFirebase('${k}',500)">+500 দিন</button>
+    </div>`;
+  });
+  box.innerHTML = html;
+}
+
+async function addBalFirebase(id, amt){
+  let u = await get('/users/'+id);
+  await patch('/users/'+id, {balance: Number(u.balance||0)+amt});
+  alert('+'+amt+' দেওয়া হয়েছে');
+  loadAllUsersForAdmin();
+}
+</script><script>
+const DB = "https://bangladeshi-income-site-default-rtdb.firebaseio.com";
+
+// Firebase থেকে ডাটা আনা
+async function get(p){ try{ let r=await fetch(DB+p+'.json'); return await r.json(); }catch(e){ return null; } }
+// Firebase এ ডাটা পাঠানো
+async function put(p,d){ await fetch(DB+p+'.json',{method:'PUT',body:JSON.stringify(d)}); }
+async function post(p,d){ let r=await fetch(DB+p+'.json',{method:'POST',body:JSON.stringify(d)}); return await r.json(); }
+async function patch(p,d){ await fetch(DB+p+'.json',{method:'PATCH',body:JSON.stringify(d)}); }
+
+// ইউজার রেজিস্ট্রেশন হলে Firebase এ পাঠাবে
+async function saveUserToFirebase(name, email, pass){
+  let res = await post('/users', {name:name, email:email, pass:pass, balance:0, created:Date.now()});
+  localStorage.setItem('myId', res.name);
+  return res.name;
+}
+
+// এডমিনে সব ইউজার দেখাবে
+async function loadAllUsersForAdmin(){
+  let users = await get('/users');
+  let box = document.getElementById('userList');
+  if(!box) return;
+  if(!users){ box.innerHTML = 'এখনো কোনো ইউজার নাই'; return; }
+  let html = '';
+  Object.keys(users).forEach(k=>{
+    let u = users[k];
+    html += `<div style="border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:10px">
+    <b>${u.name}</b> - ${u.email}<br>ব্যালেন্স: <b>${u.balance||0}</b> টাকা<br>
+    <button onclick="addBalFirebase('${k}',100)">+100 দিন</button>
+    <button onclick="addBalFirebase('${k}',500)">+500 দিন</button>
+    </div>`;
+  });
+  box.innerHTML = html;
+}
+
+async function addBalFirebase(id, amt){
+  let u = await get('/users/'+id);
+  await patch('/users/'+id, {balance: Number(u.balance||0)+amt});
+  alert('+'+amt+' দেওয়া হয়েছে');
+  loadAllUsersForAdmin();
+}
+</script><script>
+const DB = "https://bangladeshi-income-site-default-rtdb.firebaseio.com";
+
+// Firebase থেকে ডাটা আনা
+async function get(p){ try{ let r=await fetch(DB+p+'.json'); return await r.json(); }catch(e){ return null; } }
+// Firebase এ ডাটা পাঠানো
+async function put(p,d){ await fetch(DB+p+'.json',{method:'PUT',body:JSON.stringify(d)}); }
+async function post(p,d){ let r=await fetch(DB+p+'.json',{method:'POST',body:JSON.stringify(d)}); return await r.json(); }
+async function patch(p,d){ await fetch(DB+p+'.json',{method:'PATCH',body:JSON.stringify(d)}); }
+
+// ইউজার রেজিস্ট্রেশন হলে Firebase এ পাঠাবে
+async function saveUserToFirebase(name, email, pass){
+  let res = await post('/users', {name:name, email:email, pass:pass, balance:0, created:Date.now()});
+  localStorage.setItem('myId', res.name);
+  return res.name;
+}
+
+// এডমিনে সব ইউজার দেখাবে
+async function loadAllUsersForAdmin(){
+  let users = await get('/users');
+  let box = document.getElementById('userList');
+  if(!box) return;
+  if(!users){ box.innerHTML = 'এখনো কোনো ইউজার নাই'; return; }
+  let html = '';
+  Object.keys(users).forEach(k=>{
+    let u = users[k];
+    html += `<div style="border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:10px">
+    <b>${u.name}</b> - ${u.email}<br>ব্যালেন্স: <b>${u.balance||0}</b> টাকা<br>
+    <button onclick="addBalFirebase('${k}',100)">+100 দিন</button>
+    <button onclick="addBalFirebase('${k}',500)">+500 দিন</button>
+    </div>`;
+  });
+  box.innerHTML = html;
+}
+
+async function addBalFirebase(id, amt){
+  let u = await get('/users/'+id);
+  await patch('/users/'+id, {balance: Number(u.balance||0)+amt});
+  alert('+'+amt+' দেওয়া হয়েছে');
+  loadAllUsersForAdmin();
+}
+</script><script>
+const DB = "https://bangladeshi-income-site-default-rtdb.firebaseio.com";
+
+// Firebase থেকে ডাটা আনা
+async function get(p){ try{ let r=await fetch(DB+p+'.json'); return await r.json(); }catch(e){ return null; } }
+// Firebase এ ডাটা পাঠানো
+async function put(p,d){ await fetch(DB+p+'.json',{method:'PUT',body:JSON.stringify(d)}); }
+async function post(p,d){ let r=await fetch(DB+p+'.json',{method:'POST',body:JSON.stringify(d)}); return await r.json(); }
+async function patch(p,d){ await fetch(DB+p+'.json',{method:'PATCH',body:JSON.stringify(d)}); }
+
+// ইউজার রেজিস্ট্রেশন হলে Firebase এ পাঠাবে
+async function saveUserToFirebase(name, email, pass){
+  let res = await post('/users', {name:name, email:email, pass:pass, balance:0, created:Date.now()});
+  localStorage.setItem('myId', res.name);
+  return res.name;
+}
+
+// এডমিনে সব ইউজার দেখাবে
+async function loadAllUsersForAdmin(){
+  let users = await get('/users');
+  let box = document.getElementById('userList');
+  if(!box) return;
+  if(!users){ box.innerHTML = 'এখনো কোনো ইউজার নাই'; return; }
+  let html = '';
+  Object.keys(users).forEach(k=>{
+    let u = users[k];
+    html += `<div style="border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:10px">
+    <b>${u.name}</b> - ${u.email}<br>ব্যালেন্স: <b>${u.balance||0}</b> টাকা<br>
+    <button onclick="addBalFirebase('${k}',100)">+100 দিন</button>
+    <button onclick="addBalFirebase('${k}',500)">+500 দিন</button>
+    </div>`;
+  });
+  box.innerHTML = html;
+}
+
+async function addBalFirebase(id, amt){
+  let u = await get('/users/'+id);
+  await patch('/users/'+id, {balance: Number(u.balance||0)+amt});
+  alert('+'+amt+' দেওয়া হয়েছে');
+  loadAllUsersForAdmin();
+}
+
+const DB = "https://bangladeshi-income-site-default-rtdb.firebaseio.com";
+
+// Firebase থেকে ডাটা আনা
+async function get(p){ try{ let r=await fetch(DB+p+'.json'); return await r.json(); }catch(e){ return null; } }
+// Firebase এ ডাটা পাঠানো
+async function put(p,d){ await fetch(DB+p+'.json',{method:'PUT',body:JSON.stringify(d)}); }
+async function post(p,d){ let r=await fetch(DB+p+'.json',{method:'POST',body:JSON.stringify(d)}); return await r.json(); }
+async function patch(p,d){ await fetch(DB+p+'.json',{method:'PATCH',body:JSON.stringify(d)}); }
+
+// ইউজার রেজিস্ট্রেশন হলে Firebase এ পাঠাবে
+async function saveUserToFirebase(name, email, pass){
+  let res = await post('/users', {name:name, email:email, pass:pass, balance:0, created:Date.now()});
+  localStorage.setItem('myId', res.name);
+  return res.name;
+}
+
+// এডমিনে সব ইউজার দেখাবে
+async function loadAllUsersForAdmin(){
+  let users = await get('/users');
+  let box = document.getElementById('userList');
+  if(!box) return;
+  if(!users){ box.innerHTML = 'এখনো কোনো ইউজার নাই'; return; }
+  let html = '';
+  Object.keys(users).forEach(k=>{
+    let u = users[k];
+    html += `<div style="border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:10px">
+    <b>${u.name}</b> - ${u.email}<br>ব্যালেন্স: <b>${u.balance||0}</b> টাকা<br>
+    <button onclick="addBalFirebase('${k}',100)">+100 দিন</button>
+    <button onclick="addBalFirebase('${k}',500)">+500 দিন</button>
+    </div>`;
+  });
+  box.innerHTML = html;
+}
+
+async function addBalFirebase(id, amt){
+  let u = await get('/users/'+id);
+  await patch('/users/'+id, {balance: Number(u.balance||0)+amt});
+  alert('+'+amt+' দেওয়া হয়েছে');
+  loadAllUsersForAdmin();
+}
 </script>
 </body>
 </html>
